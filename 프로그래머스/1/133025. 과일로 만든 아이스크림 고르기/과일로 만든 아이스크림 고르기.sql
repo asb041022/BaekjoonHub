@@ -1,0 +1,11 @@
+-- 코드를 입력하세요
+SELECT FH.FLAVOR
+from FIRST_HALF FH JOIN ICECREAM_INFO II
+ON FH.FLAVOR = II.FLAVOR
+WHERE FH.TOTAL_ORDER>3000 and II.INGREDIENT_TYPE='fruit_based'
+ORDER BY TOTAL_ORDER DESC
+
+/*
+1. FH, II : 테이블 별명
+2. JOIN 테이블명 ON 연결할 컬럼명 : 두 테이블 이어붙이기
+*/
