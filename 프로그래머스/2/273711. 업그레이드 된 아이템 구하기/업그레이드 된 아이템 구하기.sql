@@ -1,0 +1,18 @@
+-- 코드를 작성해주세요
+SELECT II.ITEM_ID, II.ITEM_NAME, II.RARITY
+FROM ITEM_INFO AS II
+JOIN ITEM_TREE AS IT ON II.ITEM_ID = IT.ITEM_ID
+JOIN ITEM_INFO AS IP ON IT.PARENT_ITEM_ID = IP.ITEM_ID
+WHERE IP.RARITY='RARE'
+ORDER BY II.ITEM_ID DESC;
+
+/*
+셀프 조인
+- 같은 테이블을 자식과 부모 역할로 2번 조인해 관계 연결
+- JOIN ITEM_TREE AS IT ON II.ITEM_ID = IT.ITEM_ID > 자식 정보 연결
+- JOIN ITEM_INFO AS IP ON IT.PARENT_ITEM_ID = IP.ITEM_ID > 부모 정보 연결
+- WHERE IP.RARITY = 'RARE' > 바로 위 부모가 RARE인 직계 자식만 필터링
+
+내 실수 > 1. 부모를 찾아야한다 생각함. 2. 끝까지 타고가 ROOT까지 출력해야한다 생각함
+*/
+
